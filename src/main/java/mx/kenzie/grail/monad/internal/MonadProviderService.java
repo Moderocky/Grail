@@ -1,6 +1,5 @@
 package mx.kenzie.grail.monad.internal;
 
-import mx.kenzie.grail.internal.Service;
 import mx.kenzie.grail.monad.Monad;
 import mx.kenzie.grail.structure.Box;
 

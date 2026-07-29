@@ -1,7 +1,5 @@
 package mx.kenzie.grail.monad.internal;
 
-import mx.kenzie.grail.internal.ClassDefiner;
-import mx.kenzie.grail.internal.SecurityClassLoader;
 import mx.kenzie.grail.monad.Monad;
 import org.valross.foundation.detail.Signature;
 

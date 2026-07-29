@@ -1,4 +1,4 @@
-package mx.kenzie.grail.internal;
+package mx.kenzie.grail.monad.internal;
 
 import mx.kenzie.grail.structure.Box;
 
