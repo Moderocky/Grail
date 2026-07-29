@@ -1,6 +1,6 @@
 package mx.kenzie.grail.monad;
 
-import mx.kenzie.grail.monad.internal.Service;
+import mx.kenzie.grail.internal.Service;
 import mx.kenzie.grail.monad.exception.MonadAccessException;
 import mx.kenzie.grail.monad.exception.MonadError;
 import mx.kenzie.grail.monad.internal.InternalMonad;
