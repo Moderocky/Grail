@@ -4,7 +4,7 @@ import mx.kenzie.grail.monad.Monad;
 
 import java.util.function.Supplier;
 
-public interface Box<Value> extends Supplier<Value> {
+public interface Box<Value> extends mx.kenzie.grail.function.Supplier.Safe<Value> {
 
     static <Value> Box<Value> memoise(Supplier<Value> supplier, boolean threadSafetyRequired) {
         if (supplier == null) return null;

@@ -1,13 +1,24 @@
 package mx.kenzie.grail.function;
 
+import java.util.Collection;
+import java.util.function.IntFunction;
 import java.util.function.Predicate;
 
-/**
- * An advanced edition of Java's function with
- */
+/// An advanced edition of Java's function with the capacity to throw exceptions,
+/// and additional function-rendering methods.
 @FunctionalInterface
 public interface Function<Argument, Result, Problem extends Throwable> {
     Result apply(Argument argument) throws Problem;
+
+    default <UncheckedType> Function<UncheckedType, Result, Problem> uncheckArgument() {
+        //noinspection unchecked
+        return (Function<UncheckedType, Result, Problem>) this;
+    }
+
+    default <UncheckedType> Function<Argument, UncheckedType, Problem> uncheckResult() {
+        //noinspection unchecked
+        return (Function<Argument, UncheckedType, Problem>) this;
+    }
 
     @FunctionalInterface
     interface Modifier<Argument, Problem extends Throwable> extends Function<Argument, Argument, Problem> {
@@ -32,7 +43,35 @@ public interface Function<Argument, Result, Problem extends Throwable> {
     }
 
     @FunctionalInterface
-    interface Safe<Argument, Result> extends Function<Argument, Result, RuntimeException>, java.util.function.Function<Argument, Result> {
+    interface Unchecked<Argument, Result, Problem extends RuntimeException> extends Function<Argument, Result, Problem>, java.util.function.Function<Argument, Result> {
+    }
+
+    @FunctionalInterface
+    interface Safe<Argument, Result> extends Unchecked<Argument, Result, RuntimeException> {
+    }
+
+    @FunctionalInterface
+    interface Array<Argument, Result, Problem extends Throwable> extends Function<Argument[], Result, Problem> {
+        default Result apply(Collection<Argument> arguments, Argument... storageArray) throws Problem {
+            return apply(arguments.toArray(storageArray));
+        }
+
+        default Result apply(Collection<Argument> arguments, IntFunction<Argument[]> arrayCreator) throws Problem {
+            return apply(arguments.toArray(arrayCreator));
+        }
+    }
+
+    /// Wraps a checked exception during execution.
+    default <Hidden extends RuntimeException> Unchecked<Argument, Result, Hidden> hide(Function.Safe<Throwable, Hidden> wrapper) {
+        return (argument) -> {
+            try {
+                return Function.this.apply(argument);
+            } catch (RuntimeException | Error throwable) {
+                throw throwable;
+            } catch (Throwable e) {
+                throw wrapper.apply(e);
+            }
+        };
     }
 
     /// Adapts the function with another execution pathway based on a predicate.
@@ -57,8 +96,8 @@ public interface Function<Argument, Result, Problem extends Throwable> {
     }
 
     /// A mirror of [java.util.function.Function#identity()]
-    static <This, Problem extends Throwable> Function<? extends This, ? extends This, Problem> identity() {
-        return same -> same;
+    static <This, AlsoThis, Problem extends Throwable> Function<This, AlsoThis, Problem> identity() {
+        return same -> (AlsoThis) same;
     }
 
     /// Satisfies the transformer for the identity monad.

@@ -1,6 +1,5 @@
-package mx.kenzie.grail.monad.internal;
+package mx.kenzie.grail.internal;
 
-import mx.kenzie.grail.internal.Service;
 import mx.kenzie.grail.structure.Box;
 
 import java.util.function.Supplier;

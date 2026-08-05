@@ -1,6 +1,6 @@
 package mx.kenzie.grail.monad;
 
-import mx.kenzie.grail.monad.internal.SilentExceptionThrower;
+import mx.kenzie.grail.internal.SilentExceptionThrower;
 import mx.kenzie.grail.monad.internal.Providers;
 import mx.kenzie.grail.monad.internal.SilentProvider;
 

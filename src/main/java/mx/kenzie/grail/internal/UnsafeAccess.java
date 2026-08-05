@@ -1,13 +1,13 @@
-package mx.kenzie.grail.monad.internal;
+package mx.kenzie.grail.internal;
 
 import sun.misc.Unsafe;
 
 import java.lang.reflect.Field;
 
 public class UnsafeAccess implements SilentExceptionThrower {
-    static Unsafe unsafe;
+    protected static Unsafe unsafe;
 
-    UnsafeAccess() {
+    protected UnsafeAccess() {
         if (unsafe != null) return;
         unsafe = doSilently(() -> {
             final Field field = Unsafe.class.getDeclaredField("theUnsafe");
@@ -34,7 +34,6 @@ public class UnsafeAccess implements SilentExceptionThrower {
         throw new Error(error);
     }
 
-    @SafeVarargs
     @Override
     public final <Value> Value doSilently(PrivilegedSupplier<Value> action, Class<?>... hidden) {
         try {

@@ -1,5 +1,6 @@
 package mx.kenzie.grail.monad.internal;
 
+import mx.kenzie.grail.internal.UnsafeAccess;
 import org.valross.foundation.detail.Member;
 
 import java.lang.reflect.Field;
